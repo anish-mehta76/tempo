@@ -110,6 +110,7 @@ export function MockTempoProvider({ children }: { children: ReactNode }) {
       async saveDeck(d) { setDecks((ds) => [...ds.filter((x) => x.id !== d.id), d]); },
       async deleteDeck(id) { setDecks((ds) => ds.filter((x) => x.id !== id)); setCards((cs) => cs.filter((c) => c.deckId !== id)); },
       async saveCard(c) { setCards((cs) => [...cs.filter((x) => x.id !== c.id), c]); },
+      async saveCards(batch) { const ids = new Set(batch.map((c) => c.id)); setCards((cs) => [...cs.filter((x) => !ids.has(x.id)), ...batch]); },
       async deleteCard(id) { setCards((cs) => cs.filter((c) => c.id !== id)); },
       leaderboards: mockLeaderboards,
       async resetAll() { setSettings({ ...DEFAULT_SETTINGS }); setTodayCards(0); },

@@ -223,6 +223,12 @@ export function TempoProvider({ children, storage: injected }: { children: React
         commit({ ...d, cards: [...d.cards.filter((x) => x.id !== card.id), card] });
         await storage.saveCards([card]);
       },
+      async saveCards(batch) {
+        const d = ref.current;
+        const ids = new Set(batch.map((c) => c.id));
+        commit({ ...d, cards: [...d.cards.filter((x) => !ids.has(x.id)), ...batch] });
+        await storage.saveCards(batch);
+      },
       async deleteCard(id) {
         const d = ref.current;
         const states = new Map(d.states);

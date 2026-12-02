@@ -10,16 +10,20 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "fzstd": "^0.1.1",
     "idb-keyval": "^6.3.0",
+    "jszip": "^3.10.2",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.8",
     "jsdom": "^31.0.1",

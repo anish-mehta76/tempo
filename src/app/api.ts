@@ -44,6 +44,8 @@ export interface TempoApi {
   saveDeck(deck: Deck): Promise<void>;
   deleteDeck(id: ID): Promise<void>;
   saveCard(card: Card): Promise<void>;
+  /** Batch save (imports). */
+  saveCards(cards: Card[]): Promise<void>;
   deleteCard(id: ID): Promise<void>;
 
   /* Social — always mock data, labeled "Preview" in the UI. */

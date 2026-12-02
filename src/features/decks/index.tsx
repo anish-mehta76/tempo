@@ -6,8 +6,10 @@ import { routes } from '../../app/routes';
 import { Button, GradientBackdrop, Screen, Surface } from '../../design/components';
 import { calm, maybe, pageTransition } from '../../design/motion';
 import { newId } from '../../core/ids';
-import type { Deck, ID } from '../../core/types';
+import type { Card, Deck, ID } from '../../core/types';
 import { ActiveSwitch } from './ActiveSwitch';
+import { ImportSheet } from './ImportSheet';
+import type { ImportResult } from '../../core/import/text';
 import './decks.css';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -19,6 +21,7 @@ export default function DecksScreen() {
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
+  const [importing, setImporting] = useState(false);
 
   const active = new Set(tempo.settings.activeDeckIds);
   const decks = [...tempo.decks].sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name));
@@ -46,6 +49,20 @@ export default function DecksScreen() {
     }
   };
 
+  const importDeck = async (deckName: string, result: ImportResult) => {
+    const now = Date.now();
+    const deck: Deck = { id: newId('deck'), name: deckName, exam: tempo.settings.exam, createdAt: now };
+    const cards: Card[] = result.cards.map((c, i) => ({
+      id: newId('card'), deckId: deck.id, front: c.front, back: c.back, createdAt: now + i,
+      ...(c.tags?.length ? { tags: c.tags } : {}),
+    }));
+    await tempo.saveDeck(deck);
+    await tempo.saveCards(cards);
+    await tempo.updateSettings({ activeDeckIds: [...tempo.settings.activeDeckIds, deck.id] });
+    setImporting(false);
+    navigate(routes.deck(deck.id));
+  };
+
   return (
     <Screen className="decks">
       <GradientBackdrop />
@@ -55,7 +72,10 @@ export default function DecksScreen() {
           <div className="decks__header-row">
             <h1>Decks</h1>
             {!creating && (
-              <Button variant="secondary" size="sm" onClick={() => setCreating(true)}>New deck</Button>
+              <div className="decks__header-actions">
+                <Button variant="ghost" size="sm" onClick={() => setImporting(true)}>Import</Button>
+                <Button variant="secondary" size="sm" onClick={() => setCreating(true)}>New deck</Button>
+              </div>
             )}
           </div>
           <p className="decks__subtitle">
@@ -124,6 +144,7 @@ export default function DecksScreen() {
           </Surface>
         )}
       </motion.div>
+      <ImportSheet open={importing} onClose={() => setImporting(false)} onImport={importDeck} />
     </Screen>
   );
 }
