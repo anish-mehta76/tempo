@@ -1,0 +1,152 @@
+/* Shell UI kit shared by onboarding, dashboard, social and settings.
+   Every value comes from tokens.css. The few sizes tokens.css doesn't have yet are
+   derived below from existing tokens (candidates to promote into tokens.css). */
+:root {
+  --shell-toggle-width: calc(var(--space-12) + var(--space-1));          /* 52px */
+  --shell-toggle-height: calc(var(--space-8) - var(--space-1));          /* 28px */
+  --shell-toggle-inset: calc(var(--space-1) / 2);                        /* 2px */
+  --shell-toggle-knob: calc(var(--shell-toggle-height) - 2 * var(--shell-toggle-inset));
+  --shell-row-min-height: var(--control-height);
+  --shell-stepper-button: calc(var(--space-8) + var(--space-1));         /* 36px */
+  --shell-hairline-width: 1px;
+}
+
+/* Accent per screen (one each). Overrides the default ember accent. Derived tokens are
+   re-declared because tokens.css resolves them at :root. */
+.sh-accent-dusk { --accent-from: var(--accent-dusk-from); --accent-to: var(--accent-dusk-to); }
+.sh-accent-tide { --accent-from: var(--accent-tide-from); --accent-to: var(--accent-tide-to); }
+.sh-accent-ember { --accent-from: var(--accent-ember-from); --accent-to: var(--accent-ember-to); }
+.sh-accent-dusk, .sh-accent-tide, .sh-accent-ember {
+  --accent: var(--accent-from);
+  --gradient-accent: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  --shadow-glow: 0 0 80px color-mix(in srgb, var(--accent-from) 35%, transparent);
+}
+
+/* ---- Page header ---- */
+.sh-header { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-6); }
+.sh-header__title { font-size: var(--text-large-title); }
+
+/* ---- Grouped list (iOS-style) ---- */
+.sh-group { margin-bottom: var(--space-8); }
+.sh-group__header { padding: 0 var(--space-4) var(--space-2); }
+.sh-group__footer {
+  padding: var(--space-2) var(--space-4) 0;
+  font-size: var(--text-footnote); color: var(--color-text-secondary);
+}
+.sh-group__body {
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-surface));
+  backdrop-filter: blur(var(--blur-surface));
+  border: var(--shell-hairline-width) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.sh-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: var(--shell-row-min-height);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+  background: transparent; border: 0; text-align: left; text-decoration: none; color: inherit;
+  font-size: var(--text-body);
+}
+.sh-row + .sh-row { border-top: var(--shell-hairline-width) solid var(--color-hairline); }
+.sh-row--button { cursor: pointer; transition: background var(--duration-fast) var(--ease-standard); }
+.sh-row--button:active { background: var(--color-surface-pressed); }
+.sh-row--danger { color: var(--color-danger); }
+.sh-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.sh-row__label { line-height: var(--leading-tight); }
+.sh-row__detail { font-size: var(--text-footnote); color: var(--color-text-secondary); line-height: var(--leading-body); }
+.sh-row__value { color: var(--color-text-secondary); font-size: var(--text-subhead); font-variant-numeric: tabular-nums; }
+.sh-row__chevron { color: var(--color-text-tertiary); font-size: var(--text-subhead); }
+
+/* ---- Toggle ---- */
+.sh-toggle {
+  position: relative; flex: none;
+  width: var(--shell-toggle-width); height: var(--shell-toggle-height);
+  border: 0; padding: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface-strong);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.sh-toggle[aria-checked='true'] { background: var(--gradient-accent); }
+.sh-toggle__knob {
+  position: absolute; top: var(--shell-toggle-inset); left: var(--shell-toggle-inset);
+  width: var(--shell-toggle-knob); height: var(--shell-toggle-knob);
+  border-radius: var(--radius-pill); background: var(--color-text);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.sh-toggle[aria-checked='true'] .sh-toggle__knob {
+  transform: translateX(calc(var(--shell-toggle-width) - var(--shell-toggle-knob) - 2 * var(--shell-toggle-inset)));
+}
+.sh-toggle:focus-visible, .sh-stepper__btn:focus-visible, .sh-segmented__option:focus-visible {
+  outline: var(--shell-toggle-inset) solid var(--color-text-secondary); outline-offset: var(--shell-toggle-inset);
+}
+
+/* ---- Stepper ---- */
+.sh-stepper { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
+.sh-stepper__btn {
+  width: var(--shell-stepper-button); height: var(--shell-stepper-button);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface-strong); color: var(--color-text);
+  font-size: var(--text-body); font-weight: var(--weight-semibold); line-height: 1;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard), opacity var(--duration-fast);
+}
+.sh-stepper__btn:active { background: var(--color-surface-pressed); }
+.sh-stepper__btn:disabled { opacity: 0.3; cursor: default; }
+.sh-stepper__value {
+  min-width: var(--space-10); text-align: center;
+  font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums;
+}
+
+/* ---- Segmented control ---- */
+.sh-segmented {
+  position: relative; display: flex; padding: var(--shell-toggle-inset);
+  background: var(--color-surface); border: var(--shell-hairline-width) solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+}
+.sh-segmented__option {
+  position: relative; flex: 1; height: var(--control-height-sm);
+  border: 0; background: transparent; border-radius: var(--radius-pill);
+  font-size: var(--text-subhead); font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary); cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.sh-segmented__option[aria-selected='true'] { color: var(--color-text); }
+.sh-segmented__pill {
+  position: absolute; inset: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface-strong);
+}
+.sh-segmented__label { position: relative; }
+
+/* ---- Text field ---- */
+.sh-field {
+  width: 100%; min-height: var(--shell-row-min-height);
+  padding: var(--space-3) var(--space-4);
+  background: transparent; border: 0; outline: 0;
+  color: var(--color-text); font: inherit; font-size: var(--text-body);
+}
+.sh-field::placeholder { color: var(--color-text-tertiary); }
+.sh-field--inline { min-height: 0; padding: 0; text-align: right; }
+.sh-time {
+  background: var(--color-surface-strong); border: 0; border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2); color: var(--color-text); font: inherit; font-size: var(--text-subhead);
+  font-variant-numeric: tabular-nums; color-scheme: dark;
+}
+
+/* ---- Preview label (mock data) ---- */
+.sh-preview {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-footnote); color: var(--color-text-secondary); white-space: nowrap;
+}
+.sh-preview::before {
+  content: ''; width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill);
+  background: var(--gradient-accent);
+}
+
+/* ---- Utilities ---- */
+.sh-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.sh-visually-hidden {
+  position: absolute; width: var(--shell-hairline-width); height: var(--shell-hairline-width); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
