@@ -198,7 +198,7 @@ export function TempoProvider({ children, storage: injected }: { children: React
 
       handOffUnlock(window) {
         if (!ref.current.settings.shortcutsEnabled) return;
-        window.minutes > 0 && (globalThis.location.href = unlockShortcutUrl(window.minutes));
+        window.minutes > 0 && (globalThis.location.href = unlockShortcutUrl(window.minutes, window.targetApp));
       },
 
       cardCount: (deckId) => cards.filter((c) => c.deckId === deckId).length,

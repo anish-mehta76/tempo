@@ -6,8 +6,7 @@ import { useTempo } from '../../app/api';
 import { routes } from '../../app/routes';
 import { SUPPORTED_APPS, type RestrictionSchedule } from '../../core/types';
 import { Screen } from '../../design/components';
-import { ShortcutsGuide } from '../onboarding/SetupGuide';
-import { isStandalone } from '../onboarding/setup';
+import { ShortcutSetup } from '../onboarding/SetupGuide';
 import { ScheduleSheet } from './ScheduleSheet';
 import { makeId, newSchedule, scheduleSummary } from './schedule';
 import { ListGroup, PageHeader, Row, ShellPage, StepperRow, Toggle, ToggleRow } from './ui/controls';
@@ -83,12 +82,15 @@ export default function SettingsScreen() {
           <Row label="Decks" detail={`${t.decks.length} ${t.decks.length === 1 ? 'deck' : 'decks'} · ${settings.exam}`} to={routes.decks} />
         </ListGroup>
 
-        <ListGroup header="iPhone setup" footer={isStandalone() ? 'Installed on this device.' : 'For the full experience, add Tempo to your Home Screen from Safari.'}>
-          <ToggleRow label="Use Shortcuts" detail="Hand earned minutes to “Tempo Unlock” after each session."
+        <ListGroup header="iPhone setup">
+          <ToggleRow label="Use Shortcuts" detail="After a session, hand your minutes to the Tempo shortcut and reopen your app."
             checked={settings.shortcutsEnabled} onChange={(v) => updateSettings({ shortcutsEnabled: v })} />
-          <Row label={showGuide ? 'Hide setup guide' : 'Setup guide'} chevron onClick={() => setShowGuide((v) => !v)} />
+          <Row label={showGuide ? 'Hide setup' : 'Set up on iPhone'} chevron onClick={() => setShowGuide((v) => !v)} />
         </ListGroup>
-        {showGuide && <ShortcutsGuide defaultOpen />}
+        {showGuide && (
+          <ShortcutSetup apps={settings.restrictedApps} connected={settings.shortcutsEnabled}
+            onAdd={() => updateSettings({ shortcutsEnabled: true })} />
+        )}
 
         <ListGroup header="Social privacy" footer="All off by default. Local boards use only a city or metro name. Tempo never uses your location.">
           <ToggleRow label="Share with friends" checked={settings.shareWithFriends}

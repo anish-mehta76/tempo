@@ -34,7 +34,7 @@ export interface TempoApi {
   gradeCard(cardId: ID, grade: Grade): Promise<{ counted: boolean; session: Session }>;
   completeSession(): Promise<UnlockWindow>;
   abandonSession(): Promise<void>;
-  /** Hand off to the iOS "Tempo Unlock" shortcut (no-op when shortcuts are disabled). */
+  /** Hand off to the iOS "Tempo" shortcut (no-op when shortcuts are disabled). */
   handOffUnlock(window: UnlockWindow): void;
 
   /* Decks */

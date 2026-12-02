@@ -7,7 +7,7 @@ import { SUPPORTED_APPS, type Exam, type Settings } from '../../core/types';
 import { Button, Screen } from '../../design/components';
 import { calm, maybe, pageTransition } from '../../design/motion';
 import { ListGroup, Row, ShellPage, StepperRow, ToggleRow } from '../settings/ui/controls';
-import { InstallSteps, ShortcutsGuide } from './SetupGuide';
+import { ShortcutSetup } from './SetupGuide';
 import './onboarding.css';
 
 const EXAMS: { value: Exam; detail: string }[] = [
@@ -181,13 +181,9 @@ export default function OnboardingScreen() {
 
             {step === 'install' && (
               <>
-                <Title title="Put Tempo on your iPhone" subtitle="Install it, then let Shortcuts open Tempo when a restricted app launches." />
-                <InstallSteps />
-                <ShortcutsGuide />
-                <ListGroup>
-                  <ToggleRow label="I’ve set up Shortcuts" detail="Tempo will hand earned minutes to “Tempo Unlock”."
-                    checked={draft.shortcutsEnabled} onChange={(v) => set({ shortcutsEnabled: v })} />
-                </ListGroup>
+                <Title title={`Catch yourself opening ${firstApp}`} subtitle="Two quick steps on your iPhone. Then opening it brings you here first." />
+                <ShortcutSetup apps={draft.restrictedApps} connected={draft.shortcutsEnabled}
+                  onAdd={() => set({ shortcutsEnabled: true })} />
               </>
             )}
 

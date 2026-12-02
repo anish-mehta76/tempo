@@ -60,19 +60,7 @@
 
 /* Setup guide */
 .ob-guide { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
-.ob-guide--panel {
-  margin: calc(-1 * var(--space-4)) 0 var(--space-8);
-  background: var(--color-surface); border: var(--shell-hairline-width) solid var(--color-hairline);
-  border-radius: var(--radius-md);
-}
-.ob-guide__title { font-size: var(--text-body); margin-top: var(--space-2); }
-.ob-guide__code {
-  font-family: var(--font-mono); font-size: var(--text-footnote);
-  background: var(--color-surface-strong); border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3); word-break: break-all; user-select: all;
-}
-.ob-guide__caveat { padding-top: var(--space-2); border-top: var(--shell-hairline-width) solid var(--color-hairline); }
-.ob-guide__link { color: var(--color-text); font-size: var(--text-subhead); }
+.ob-guide__note { padding: 0 var(--space-4); margin-bottom: var(--space-8); }
 
 .ob-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .ob-steps__item { display: flex; gap: var(--space-3); font-size: var(--text-subhead); line-height: var(--leading-body); }

@@ -30,6 +30,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
         navigateFallback: '/tempo/index.html',
+        // Let the signed .shortcut file load from the network, not the app shell.
+        navigateFallbackDenylist: [/\/shortcuts\//],
       },
     }),
   ],

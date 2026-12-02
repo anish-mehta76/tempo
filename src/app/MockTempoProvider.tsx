@@ -103,7 +103,7 @@ export function MockTempoProvider({ children }: { children: ReactNode }) {
         return window;
       },
       async abandonSession() { setSession(undefined); setGate({ kind: 'locked' }); },
-      handOffUnlock(window) { console.info('[mock] would run Tempo Unlock shortcut with', window.minutes, 'minutes'); },
+      handOffUnlock(window) { console.info('[mock] would run Tempo shortcut with', window.minutes, 'minutes'); },
       decks,
       cardCount: (id) => cards.filter((c) => c.deckId === id).length,
       async listCards(id) { return cards.filter((c) => c.deckId === id); },

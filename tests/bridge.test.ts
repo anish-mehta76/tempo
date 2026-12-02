@@ -3,7 +3,10 @@ import { launchPath, parseLaunchParams, unlockShortcutUrl } from '../src/core/br
 
 describe('bridge', () => {
   it('builds the unlock shortcut URL', () => {
-    expect(unlockShortcutUrl(15)).toBe('shortcuts://run-shortcut?name=Tempo%20Unlock&input=text&text=15');
+    expect(unlockShortcutUrl(15)).toBe('shortcuts://run-shortcut?name=Tempo&input=text&text=15');
+    expect(unlockShortcutUrl(15, 'Instagram'))
+      .toBe('shortcuts://x-callback-url/run-shortcut?name=Tempo&input=text&text=15&x-success=instagram%3A%2F%2F');
+    expect(unlockShortcutUrl(15, 'Unknown')).toBe('shortcuts://run-shortcut?name=Tempo&input=text&text=15');
     expect(unlockShortcutUrl(14.6)).toMatch(/text=15$/);
     expect(unlockShortcutUrl(-3)).toMatch(/text=0$/);
   });
@@ -13,6 +16,7 @@ describe('bridge', () => {
     expect(parseLaunchParams('#/', '?app=TikTok')).toEqual({ app: 'TikTok' });
     expect(parseLaunchParams('#/intervene')).toEqual({});
     expect(parseLaunchParams('#/x?app=%20')).toEqual({});
+    expect(parseLaunchParams('#/intervene?via=shortcut')).toEqual({ viaShortcut: true });
   });
 
   it('chooses the launch screen', () => {
