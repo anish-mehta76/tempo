@@ -1,0 +1,119 @@
+/* Decks feature. Values come only from src/design/tokens.css. Accent: dusk (indigo → violet). */
+.decks {
+  --accent-from: var(--accent-dusk-from);
+  --accent-to: var(--accent-dusk-to);
+}
+
+.decks__header { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-6); }
+.decks__header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.decks__subtitle { color: var(--color-text-secondary); font-size: var(--text-subhead); }
+
+.decks__back {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  margin: 0 0 var(--space-4) calc(-1 * var(--space-2)); padding: var(--space-2);
+  background: none; border: 0; cursor: pointer;
+  color: var(--color-text-secondary); font-size: var(--text-subhead); font-weight: var(--weight-medium);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.decks__back:hover { color: var(--color-text); }
+
+.decks__section-title { margin: var(--space-8) 0 var(--space-3); }
+
+.decks__list { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.decks__row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.decks__list > li:last-child .decks__row,
+.decks__list > li:last-child.decks__row { border-bottom: 0; }
+
+.decks__row-main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1);
+  background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+}
+.decks__row-title {
+  font-size: var(--text-body); font-weight: var(--weight-semibold);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.decks__row-meta { font-size: var(--text-footnote); color: var(--color-text-secondary); }
+.decks__chevron { color: var(--color-text-tertiary); font-size: var(--text-title-2); line-height: 1; }
+
+/* Toggle switch (role="switch"). */
+.decks__switch {
+  position: relative; flex: none;
+  width: var(--space-12); height: calc(var(--space-6) + var(--space-1));
+  border: 0; border-radius: var(--radius-pill); padding: 0; cursor: pointer;
+  background: var(--color-surface-strong);
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.decks__switch::after {
+  content: ''; position: absolute;
+  top: calc(var(--space-1) / 2); left: calc(var(--space-1) / 2);
+  width: var(--space-6); height: var(--space-6); border-radius: 50%;
+  background: var(--color-text); box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.decks__switch[aria-checked='true'] { background: var(--gradient-accent); }
+.decks__switch[aria-checked='true']::after { transform: translateX(calc(var(--space-12) - var(--space-6) - var(--space-1))); }
+.decks__switch:focus-visible { outline: calc(var(--space-1) / 2) solid var(--accent-to); outline-offset: calc(var(--space-1) / 2); }
+
+/* Cards in a deck. */
+.decks__card { display: block; width: 100%; padding: var(--space-4) var(--space-5); text-align: left; cursor: pointer;
+  background: none; border: 0; border-bottom: 1px solid var(--color-hairline);
+  transition: background var(--duration-fast) var(--ease-standard); }
+.decks__list > li:last-child .decks__card { border-bottom: 0; }
+.decks__card:hover { background: var(--color-surface); }
+.decks__card-front { font-size: var(--text-body); font-weight: var(--weight-medium); }
+.decks__card-back { margin-top: var(--space-1); font-size: var(--text-subhead); color: var(--color-text-secondary);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.decks__card-tag { margin-top: var(--space-2); font-size: var(--text-footnote); color: var(--color-text-tertiary); }
+
+.decks__empty { padding: var(--space-8) var(--space-5); text-align: center; color: var(--color-text-secondary); }
+
+/* Forms. */
+.decks__form--flush { padding: 0; }
+.decks__confirm-wrap { width: 100%; }
+.decks__panel { margin-bottom: var(--space-6); }
+.decks__form { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
+.decks__field { display: flex; flex-direction: column; gap: var(--space-2); }
+.decks__label {
+  font-size: var(--text-footnote); font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-secondary);
+}
+.decks__input, .decks__textarea {
+  width: 100%; padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-hairline); border-radius: var(--radius-sm);
+  font: inherit; font-size: var(--text-body); letter-spacing: var(--tracking-normal);
+  transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+.decks__input { height: var(--control-height); }
+.decks__textarea { min-height: calc(var(--control-height) * 2); resize: vertical; line-height: var(--leading-body); }
+.decks__input:focus, .decks__textarea:focus { outline: none; border-color: var(--accent-to); background: var(--color-surface-strong); }
+.decks__input::placeholder, .decks__textarea::placeholder { color: var(--color-text-tertiary); }
+.decks__actions { display: flex; gap: var(--space-3); justify-content: flex-end; flex-wrap: wrap; }
+.decks__actions--split { justify-content: space-between; }
+
+.decks__danger { color: var(--color-danger); }
+.decks__danger-zone { margin-top: var(--space-10); display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.decks__confirm { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+
+/* Sheet editor. */
+.decks__scrim { position: fixed; inset: 0; z-index: 20; background: var(--color-scrim); }
+.decks__sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 21;
+  max-width: var(--page-max-width); margin: 0 auto;
+  padding: var(--space-3) var(--page-gutter) calc(var(--safe-bottom) + var(--space-6));
+  background: var(--color-bg-raised);
+  -webkit-backdrop-filter: blur(var(--blur-surface)); backdrop-filter: blur(var(--blur-surface));
+  border: 1px solid var(--color-hairline); border-bottom: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column; gap: var(--space-4);
+  max-height: calc(100vh - var(--space-16)); overflow-y: auto;
+}
+.decks__grabber {
+  align-self: center; width: var(--space-10); height: var(--space-1);
+  border-radius: var(--radius-pill); background: var(--color-surface-pressed);
+}
