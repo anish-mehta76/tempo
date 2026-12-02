@@ -60,6 +60,8 @@ export default function InterventionScreen() {
     api.handOffUnlock({ ...unlocked, minutes: minutesLeft(unlocked.until - api.now) });
   };
 
+  /** "Continue to app" only works through the iOS Shortcuts bridge. */
+  const canHandOff = api.settings.shortcutsEnabled;
   const resuming = (api.activeSession?.cardsCompleted ?? 0) > 0;
   const fade = maybe(reduced, { duration: duration.slow, ease: ease.inOut });
   const rise = (delay: number) => ({
@@ -141,8 +143,13 @@ export default function InterventionScreen() {
               <motion.div key={unlocked ? 'u' : 'l'} className="intervene__buttons" {...rise(reduced ? 0 : duration.slow)}>
                 {unlocked ? (
                   <>
-                    <Button variant="accent" block onClick={continueToApp}>
-                      Continue to {unlocked.targetApp ?? target.name ?? 'your app'}
+                    {canHandOff && (
+                      <Button variant="accent" block onClick={continueToApp}>
+                        Continue to {unlocked.targetApp ?? target.name ?? 'your app'}
+                      </Button>
+                    )}
+                    <Button variant={canHandOff ? 'secondary' : 'accent'} block onClick={begin} disabled={busy}>
+                      Keep studying
                     </Button>
                     <Button variant="ghost" block onClick={() => navigate(routes.today)}>Back to Today</Button>
                   </>

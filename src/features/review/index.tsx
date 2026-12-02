@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTempo } from '../../app/api';
 import { routes } from '../../app/routes';
 import { GRADES, type Grade, type ReviewItem, type Session } from '../../core/types';
-import { FlipCard, GradientBackdrop, IconButton, PageTransition, ProgressLine, Screen } from '../../design/components';
+import { Button, FlipCard, GradientBackdrop, IconButton, PageTransition, ProgressLine, Screen } from '../../design/components';
 import { calm, duration, ease, maybe } from '../../design/motion';
 import { GradeBar } from './GradeBar';
 import './review.css';
@@ -29,6 +29,7 @@ export default function ReviewScreen() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(false);
   const [error, setError] = useState<string>();
+  const [empty, setEmpty] = useState(false);
   const started = useRef(false);
   const finishing = useRef(false);
 
@@ -50,6 +51,7 @@ export default function ReviewScreen() {
         setQueue(q);
         setIndex(0);
         if (s.cardsCompleted >= s.cardsRequired) void finish();
+        else if (q.length === 0) setEmpty(true);
       })
       .catch(() => setError('Couldn’t start a session.'));
   }, [finish]);
@@ -134,6 +136,13 @@ export default function ReviewScreen() {
         <div className="review__stage">
           {error ? (
             <p className="review__error" role="alert">{error}</p>
+          ) : empty ? (
+            <div className="review__empty">
+              <p className="review__error">No cards to study yet.</p>
+              <Button variant="secondary" onClick={async () => { await apiRef.current.abandonSession(); navigate(routes.decks); }}>
+                Add or import a deck
+              </Button>
+            </div>
           ) : (
             <AnimatePresence mode="wait" initial={false}>
               {item && (

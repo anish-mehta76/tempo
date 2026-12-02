@@ -79,11 +79,14 @@ export default function UnlockScreen() {
             </div>
 
             <motion.div className="unlock__actions" {...reveal(duration.slow)}>
-              {!expired && (
+              {!expired && api.settings.shortcutsEnabled && (
                 <Button variant="primary" block onClick={open}>
                   {app ? `Open ${app}` : 'Open your app'}
                 </Button>
               )}
+              <Button variant={api.settings.shortcutsEnabled && !expired ? 'secondary' : 'primary'} block onClick={() => navigate(routes.review)}>
+                Keep studying
+              </Button>
               <Button variant="ghost" block onClick={() => navigate(routes.today)}>Back to Today</Button>
             </motion.div>
           </>

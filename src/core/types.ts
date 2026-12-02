@@ -88,7 +88,9 @@ export interface UnlockWindow {
 /** Lock state machine: locked → in-session → unlocked(until) → locked. */
 export type GateState =
   | { kind: 'locked' }
-  | { kind: 'in-session'; sessionId: ID; startedAt: Millis }
+  /** `resume`: the unlock window that was still open when this session started. Abandoning
+   *  returns to it; completing extends it rather than replacing it. */
+  | { kind: 'in-session'; sessionId: ID; startedAt: Millis; resume?: UnlockWindow }
   | { kind: 'unlocked'; window: UnlockWindow };
 
 export type GateEvent =

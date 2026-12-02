@@ -48,7 +48,7 @@ export default function TodayScreen() {
             <span aria-live="polite">{lockLine(t.gate, t.now)}</span>
           </div>
 
-          <Button block variant="accent" onClick={() => navigate(resuming ? routes.review : routes.intervene)}>
+          <Button block variant="accent" onClick={() => navigate(resuming || t.gate.kind === 'unlocked' ? routes.review : routes.intervene)}>
             {resuming ? 'Resume session' : 'Study now'}
           </Button>
           <p className="dash-hero__hint text-footnote text-secondary">

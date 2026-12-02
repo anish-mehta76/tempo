@@ -8,23 +8,32 @@ import { MINUTE, localDayMinute } from './dates';
 export const LOCKED: GateState = { kind: 'locked' };
 
 /** Transitions:
- *  - START_SESSION: locked | unlocked → in-session. Starting while unlocked is allowed (earn more
- *    time); the old window is replaced by the new session. If a session is already in progress, the
- *    same id is a no-op (resume) and a different id replaces it.
+ *  - START_SESSION: locked | unlocked → in-session. Starting while unlocked is allowed (study more,
+ *    earn more): the open window is kept as `resume`. The same id while in a session is a no-op
+ *    (resume); a different id replaces it, carrying any `resume` forward.
  *  - COMPLETE_SESSION: in-session → unlocked(window), only if window.sessionId matches the active
- *    session. Otherwise ignored (a completion can't be forged from another state).
- *  - ABANDON_SESSION: in-session → locked. Ignored elsewhere.
+ *    session (a completion can't be forged from another state). Time left on `resume` is added on
+ *    top, so studying while unlocked never costs earned time.
+ *  - ABANDON_SESSION: in-session → back to `resume` if it is still open, else locked.
  *  - TICK: unlocked → locked once `at >= window.until` (exactly at `until` is locked). */
 export function gateReducer(state: GateState, event: GateEvent): GateState {
   switch (event.type) {
-    case 'START_SESSION':
+    case 'START_SESSION': {
       if (state.kind === 'in-session' && state.sessionId === event.sessionId) return state;
-      return { kind: 'in-session', sessionId: event.sessionId, startedAt: event.at };
-    case 'COMPLETE_SESSION':
+      const open = state.kind === 'unlocked' ? state.window : state.kind === 'in-session' ? state.resume : undefined;
+      const resume = open && event.at < open.until ? open : undefined;
+      return resume
+        ? { kind: 'in-session', sessionId: event.sessionId, startedAt: event.at, resume }
+        : { kind: 'in-session', sessionId: event.sessionId, startedAt: event.at };
+    }
+    case 'COMPLETE_SESSION': {
       if (state.kind !== 'in-session' || state.sessionId !== event.window.sessionId) return state;
-      return { kind: 'unlocked', window: event.window };
+      const carry = state.resume ? Math.max(0, state.resume.until - event.window.startedAt) : 0;
+      return { kind: 'unlocked', window: { ...event.window, until: event.window.until + carry } };
+    }
     case 'ABANDON_SESSION':
-      return state.kind === 'in-session' ? LOCKED : state;
+      if (state.kind !== 'in-session') return state;
+      return state.resume && event.at < state.resume.until ? { kind: 'unlocked', window: state.resume } : LOCKED;
     case 'TICK':
       return state.kind === 'unlocked' && event.at >= state.window.until ? LOCKED : state;
     default:

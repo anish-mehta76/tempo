@@ -43,9 +43,30 @@ describe('gateReducer', () => {
     expect(gateReducer(inSession, { type: 'COMPLETE_SESSION', window: win('other') })).toBe(inSession);
   });
 
-  it('allows starting a session while unlocked', () => {
+  it('allows starting a session while unlocked, keeping the open window to resume', () => {
     const g = gateReducer({ kind: 'unlocked', window: win() }, { type: 'START_SESSION', sessionId: 's2', at: T0 + MINUTE });
-    expect(g).toEqual({ kind: 'in-session', sessionId: 's2', startedAt: T0 + MINUTE });
+    expect(g).toEqual({ kind: 'in-session', sessionId: 's2', startedAt: T0 + MINUTE, resume: win() });
+  });
+
+  it('does not keep an already-expired window', () => {
+    const g = gateReducer({ kind: 'unlocked', window: win() }, { type: 'START_SESSION', sessionId: 's2', at: T0 + 15 * MINUTE });
+    expect(g).toEqual({ kind: 'in-session', sessionId: 's2', startedAt: T0 + 15 * MINUTE });
+  });
+
+  it('studying while unlocked never costs earned time', () => {
+    // 15 min earned at T0; at T0+5 (10 min left) study again and earn 15 more → 25 min left.
+    let g: GateState = { kind: 'unlocked', window: win() };
+    g = gateReducer(g, { type: 'START_SESSION', sessionId: 's2', at: T0 + 5 * MINUTE });
+    const abandoned = gateReducer(g, { type: 'ABANDON_SESSION', at: T0 + 6 * MINUTE });
+    expect(abandoned).toEqual({ kind: 'unlocked', window: win() });
+    g = gateReducer(g, { type: 'COMPLETE_SESSION', window: win('s2', T0 + 5 * MINUTE) });
+    expect(remainingMs(g, T0 + 5 * MINUTE)).toBe(25 * MINUTE);
+  });
+
+  it('abandoning after the resumed window expired locks', () => {
+    let g: GateState = { kind: 'unlocked', window: win() };
+    g = gateReducer(g, { type: 'START_SESSION', sessionId: 's2', at: T0 + 5 * MINUTE });
+    expect(gateReducer(g, { type: 'ABANDON_SESSION', at: T0 + 20 * MINUTE })).toBe(LOCKED);
   });
 
   it('starting the same session again resumes it; a new id replaces it', () => {

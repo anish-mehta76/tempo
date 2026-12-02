@@ -87,3 +87,4 @@
   .grade-bar__key { display: block; }
   .grade-bar__btn:hover { background: color-mix(in srgb, var(--g) var(--grade-tint-pressed), transparent); }
 }
+.review__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
