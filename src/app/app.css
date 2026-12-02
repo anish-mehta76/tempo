@@ -1,0 +1,16 @@
+.t-tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; justify-content: space-around; align-items: center;
+  height: calc(var(--tabbar-height) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--color-scrim);
+  -webkit-backdrop-filter: blur(var(--blur-surface)); backdrop-filter: blur(var(--blur-surface));
+  border-top: 1px solid var(--color-hairline);
+}
+.t-tabbar__item {
+  flex: 1; text-align: center; padding: var(--space-3) 0;
+  font-size: var(--text-footnote); font-weight: var(--weight-medium);
+  color: var(--color-text-tertiary); text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.t-tabbar__item.is-active { color: var(--color-text); }
