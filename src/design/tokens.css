@@ -120,6 +120,14 @@
   }
 }
 
+/* Accent-derived values must re-resolve wherever a screen overrides --accent-from/--accent-to,
+   so they are declared on every element rather than once at :root. */
+*, *::before, *::after {
+  --accent: var(--accent-from);
+  --gradient-accent: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  --shadow-glow: 0 0 80px color-mix(in srgb, var(--accent-from) 35%, transparent);
+}
+
 /* ---- Base ---- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; }

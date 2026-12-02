@@ -1,6 +1,8 @@
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'motion/react';
 import { TabBar } from './TabBar';
+import { LaunchRedirect } from './LaunchRedirect';
+import { useTempo } from './api';
 import { routes } from './routes';
 import TodayScreen from '../features/dashboard';
 import OnboardingScreen from '../features/onboarding';
@@ -17,9 +19,12 @@ const FULL_SCREEN = [routes.onboarding, routes.intervene, routes.review, routes.
 
 function AppRoutes() {
   const location = useLocation();
+  const { ready } = useTempo();
   const showTabs = !FULL_SCREEN.some((p) => location.pathname.startsWith(p));
+  if (!ready) return <LaunchRedirect />;
   return (
     <>
+      <LaunchRedirect />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path={routes.today} element={<TodayScreen />} />

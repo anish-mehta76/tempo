@@ -1,10 +1,10 @@
-import { MockTempoProvider } from './MockTempoProvider';
+import { TempoProvider } from './TempoProvider';
 import { AppRouter } from './router';
 
 export function App() {
   return (
-    <MockTempoProvider>
+    <TempoProvider>
       <AppRouter />
-    </MockTempoProvider>
+    </TempoProvider>
   );
 }
