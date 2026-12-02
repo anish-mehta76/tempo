@@ -1,0 +1,89 @@
+/* Review — accent: tide (blue → blue-violet), kept quiet. Values from tokens.css only. */
+.review {
+  /* Local tokens (candidates for tokens.css). */
+  --grade-tint: 14%;                 /* grade button background mix */
+  --grade-tint-pressed: 24%;
+}
+
+.review__screen {
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--safe-top) + var(--space-3));
+}
+
+.review__header { display: flex; flex-direction: column; gap: var(--space-3); }
+.review__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.review__bar-spacer { width: var(--control-height-sm); }
+.review__count {
+  font-size: var(--text-footnote); color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums; text-align: center;
+}
+.review__count-num { color: var(--color-text); font-weight: var(--weight-semibold); }
+.review__count-app { color: var(--color-text-tertiary); }
+
+.review__stage {
+  flex: 1;
+  display: grid; place-items: center;
+  padding: var(--space-6) 0;
+}
+.review__card { display: grid; place-items: center; }
+
+.review__front {
+  font-family: var(--font-display);
+  font-size: var(--text-title-2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-body);
+}
+.review__back-q { font-size: var(--text-footnote); color: var(--color-text-tertiary); }
+.review__back {
+  font-family: var(--font-display);
+  font-size: var(--text-title-2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-body);
+}
+.review__error { color: var(--color-text-secondary); text-align: center; }
+
+.review__footer {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  min-height: calc(var(--control-height) + var(--space-8));
+  justify-content: flex-end;
+}
+.review__hint { text-align: center; font-size: var(--text-footnote); color: var(--color-text-tertiary); }
+.review__notice {
+  align-self: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-footnote); color: var(--color-text-secondary);
+}
+
+/* Grade bar */
+.grade-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+.grade-bar__btn {
+  --g: var(--color-text-secondary);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  height: var(--control-height);
+  border: 1px solid var(--color-hairline); border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--g) var(--grade-tint), transparent);
+  color: var(--g);
+  font-size: var(--text-subhead); font-weight: var(--weight-semibold);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(var(--blur-surface)); backdrop-filter: blur(var(--blur-surface));
+  transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+.grade-bar__btn:active { transform: scale(0.98); background: color-mix(in srgb, var(--g) var(--grade-tint-pressed), transparent); }
+.grade-bar__btn:disabled { opacity: 0.5; cursor: default; }
+.grade-bar__btn:focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+.grade-bar__btn--again { --g: var(--grade-again); }
+.grade-bar__btn--hard { --g: var(--grade-hard); }
+.grade-bar__btn--good { --g: var(--grade-good); }
+.grade-bar__btn--easy { --g: var(--grade-easy); }
+.grade-bar__key { display: none; font-size: var(--text-footnote); font-weight: var(--weight-regular); color: var(--color-text-tertiary); line-height: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .grade-bar__btn { height: calc(var(--control-height) + var(--space-3)); }
+  .grade-bar__key { display: block; }
+  .grade-bar__btn:hover { background: color-mix(in srgb, var(--g) var(--grade-tint-pressed), transparent); }
+}
